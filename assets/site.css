@@ -413,3 +413,14 @@ h3{font-size:1.45rem;line-height:1.2}
 
 .foot-h{font-size:1.25rem;color:var(--lapis)}
 .card-t{font-family:var(--display);font-size:1.45rem;font-weight:600;line-height:1.15;color:var(--lapis)}
+/* legal documents */
+.foot-docs{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.foot-docs-h{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.foot-docs nav{display:flex;flex-wrap:wrap;gap:8px 24px;flex-direction:row}
+.foot-docs a{text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
+.doc h2{font-size:1.25rem}
+.doc ul{padding-left:1.2em}.doc li{margin:.35em 0}
+.refund{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.98rem}
+.refund th,.refund td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.refund th{background:var(--ivory,#F6F1E6);font-weight:600}
+.refund td:last-child{white-space:nowrap;color:var(--lapis)}

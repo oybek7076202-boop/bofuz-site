@@ -7,6 +7,7 @@ from content import *
 from content2 import *
 from content3 import *
 from content4 import *
+from content5 import *
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -52,6 +53,9 @@ PAGES["guides"] = "guides/"
 for g in GUIDES:
     PAGES["guide:" + g["slug"]] = "guides/" + g["slug"] + "/"
 GUIDE = {g["slug"]: g for g in GUIDES}
+PAGES["documents"] = "documents/"
+for d in DOC_ORDER:
+    PAGES["doc:" + d] = d + "/"
 
 def url(key, lang):
     return PREFIX[lang] + PAGES[key]
@@ -198,6 +202,7 @@ def footer(lang, credits=()):
   <nav aria-label="{e(UI2['nav_tours'][lang])}"><p class="foot-h">{e(UI2['nav_tours'][lang])}</p>{col([(it['name'][lang], url('item:' + it['id'], lang)) for it in TOUR_ITEMS])}</nav>
   <nav aria-label="BOF"><p class="foot-h">BOF</p>{col([(UI['nav_corporate'][lang], url('corporate', lang))] + [(SERVICES[s]['name'][lang], url('svc:' + s, lang)) for s in SERVICES] + [(UI['nav_about'][lang], url('about', lang)), (UI2['nav_faq'][lang], url('faq', lang)), (GUIDES_PAGE['name'][lang], url('guides', lang)), (UI['nav_contacts'][lang], url('contacts', lang))])}</nav>
  </div>
+ <div class="wrap foot-docs"><p class="foot-docs-h">{e(DOCS_UI['foot_h'][lang])}</p><nav aria-label="{e(DOCS_UI['foot_h'][lang])}">{"".join(f'<a href="{url("doc:" + d, lang)}">{e(DOCS[d]["name"][lang])}</a>' for d in DOC_ORDER)}<a href="{url('documents', lang)}">{e(DOCS_UI['all'][lang])}</a></nav></div>
  <div class="wrap foot-bottom">{cr}<p class="muted small">© {datetime.date.today().year} bofuz.uz. {e(UI['partner'][lang])}. {e(UI['price_note'][lang])}</p></div>
 </footer>
 <div class="fabs" aria-label="Chat">
@@ -623,6 +628,66 @@ def page_faq(lang):
     out += footer(lang)
     write("faq", lang, out)
 
+# ------------------------------------------------------------------ legal documents
+def reqs_block(lang):
+    return f"""<dl class="reqs">
+ <dt>{e(COMPANY['name_l'][lang])}</dt><dd>{e(COMPANY['name'])}</dd>
+ <dt>{e(COMPANY['stir_l'][lang])}</dt><dd>{e(COMPANY['stir'])}</dd>
+ <dt>{e(COMPANY['cert_l'][lang])}</dt><dd>{e(COMPANY['cert'])}</dd>
+ <dt>{e(COMPANY['addr_l'][lang])}</dt><dd>{e(COMPANY['addr'][lang])}</dd>
+ <dt>{e(DOCS_UI['office_l'][lang])}</dt><dd>{e(UI['address'][lang])}</dd>
+ <dt>{e(DOCS_UI['phone_l'][lang])}</dt><dd><a href="tel:{PHONE_RAW}">{PHONE}</a></dd>
+ <dt>Telegram</dt><dd><a href="https://t.me/{TG}" rel="noopener">@{TG}</a></dd>
+ <dt>{e(DOCS_UI['email_l'][lang])}</dt><dd><a href="mailto:info@bofuz.uz">info@bofuz.uz</a></dd>
+ <dt>{e(DOCS_UI['hours_l'][lang])}</dt><dd>{e(DOCS_UI['hours'][lang])}</dd>
+</dl>"""
+
+def refund_table(lang):
+    rows = "".join(f"<tr><td>{e(w[lang])}</td><td><strong>{e(v if isinstance(v, str) else v[lang])}</strong></td></tr>" for w, v in DOCS_UI["r_rows"])
+    return f'<table class="refund"><thead><tr><th>{e(DOCS_UI["r_when"][lang])}</th><th>{e(DOCS_UI["r_back"][lang])}</th></tr></thead><tbody>{rows}</tbody></table>'
+
+def doc_body(body, lang):
+    h = ""
+    for kind, v in body:
+        if kind == "h2":
+            h += f"<h2>{e(v[lang])}</h2>"
+        elif kind == "p":
+            h += f"<p>{e(v[lang])}</p>"
+        elif kind == "ul":
+            h += "<ul>" + "".join(f"<li>{e(x[lang])}</li>" for x in v) + "</ul>"
+        elif kind == "refund":
+            h += refund_table(lang)
+        elif kind == "reqs":
+            h += reqs_block(lang)
+    return h
+
+def doc_links(lang, skip=None):
+    return "".join(f'<a class="way link" href="{url("doc:" + d, lang)}"><h3>{e(DOCS[d]["name"][lang])}</h3><p>{e(DOCS[d]["card"][lang])}</p></a>' for d in DOC_ORDER if d != skip)
+
+def page_documents(lang):
+    c, c_ld = crumbs(lang, [(HUB["name"][lang], url("documents", lang))])
+    out = head(lang, "documents", HUB["title"][lang], HUB["meta"][lang], "hero-tashkent.jpg", [c_ld]) + header(lang, "documents")
+    out += hero_block("hero-tashkent.jpg", c, HUB["h1"][lang], HUB["lead"][lang])
+    out += f"""
+<section class="wrap block tight"><div class="ways">{doc_links(lang)}</div></section>
+<section class="wrap block tight prose"><h2>{e(DOCS_UI['req_h'][lang])}</h2>{reqs_block(lang)}</section>
+"""
+    out += footer(lang)
+    write("documents", lang, out)
+
+def page_doc(lang, d):
+    key = "doc:" + d
+    D = DOCS[d]
+    c, c_ld = crumbs(lang, [(HUB["name"][lang], url("documents", lang)), (D["name"][lang], url(key, lang))])
+    out = head(lang, key, D["title"][lang], D["meta"][lang], "hero-tashkent.jpg", [c_ld]) + header(lang, key)
+    out += hero_block("hero-tashkent.jpg", c, D["name"][lang], f'{DOCS_UI["edition"][lang]} {DOCS_DATE}')
+    out += f"""
+<section class="wrap block tight prose doc">{doc_body(D['body'], lang)}</section>
+<section class="wrap block tight"><h2>{e(DOCS_UI['other_h'][lang])}</h2><div class="ways">{doc_links(lang, d)}</div></section>
+"""
+    out += footer(lang)
+    write(key, lang, out)
+
 # ------------------------------------------------------------------ guides
 def guide_links(lang, skip=None):
     items = "".join(f'<a class="way link" href="{url("guide:" + g["slug"], lang)}"><h3>{e(g["h1"][lang])}</h3><p>{e(g["card"][lang])}</p></a>'
@@ -721,7 +786,7 @@ def llms():
     L += ["", "## Guides", ""]
     for g in GUIDES:
         L.append(f"- [{g['h1']['en']}]({SITE + url('guide:' + g['slug'], 'en')}): {g['meta']['en']}")
-    L += ["", "## More", "", f"- [All excursions]({SITE}/excursions/)", f"- [Questions and answers]({SITE}/faq/)", f"- [About]({SITE}/about/)", f"- [Contacts]({SITE}/contacts/)"]
+    L += ["", "## More", "", f"- [All excursions]({SITE}/excursions/)", f"- [Questions and answers]({SITE}/faq/)", f"- [About]({SITE}/about/)", f"- [Contacts]({SITE}/contacts/)", f"- [Documents: public offer, terms, privacy, cancellation and refund]({SITE}/documents/)"]
     open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(L) + "\n")
 
 def misc():
@@ -738,7 +803,7 @@ def misc():
 def clean():
     for l in LANGS:
         base = os.path.join(ROOT, PREFIX[l].strip("/"))
-        for d in ["excursions", "tours", "services", "tashkent-excursions", "uzbekistan-tours", "corporate", "about", "contacts", "faq", "guides"] + CITY_ORDER:
+        for d in ["excursions", "tours", "services", "tashkent-excursions", "uzbekistan-tours", "corporate", "about", "contacts", "faq", "guides", "documents"] + DOC_ORDER + CITY_ORDER:
             p = os.path.join(base, d)
             if os.path.isdir(p):
                 shutil.rmtree(p)
@@ -754,5 +819,7 @@ if __name__ == "__main__":
         page_about(lang); page_contacts(lang); page_faq(lang)
         page_guides(lang)
         for g in GUIDES: page_guide(lang, g)
+        page_documents(lang)
+        for d in DOC_ORDER: page_doc(lang, d)
     n = sitemap(); llms(); misc()
     print("pages per language:", len(set(SITEMAP)), "| total urls:", n)
