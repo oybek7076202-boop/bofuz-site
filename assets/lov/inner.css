@@ -1,0 +1,124 @@
+/* bofuz.uz inner pages in the Lovable home-page design.
+   Load this BEFORE home.css: it fixes the layer order so the old site.css sits below
+   the Tailwind utilities used by the new header and footer. */
+@layer properties, theme, base, old, components, utilities;
+@import url("/assets/site.css") layer(old);
+
+body{font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;background:var(--ivory);color:var(--foreground);-webkit-font-smoothing:antialiased}
+main h1,main h2,main h3{font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+main h2{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.05}
+main h3{font-size:1.6rem;line-height:1.15}
+main .lead{color:var(--muted-foreground);font-size:1.08rem;line-height:1.7}
+main .muted{color:var(--muted-foreground)}
+main a{color:inherit}
+.wrap{max-width:80rem;padding-inline:1rem}
+@media(min-width:768px){.wrap{padding-inline:2rem}}
+
+/* buttons */
+main .btn{border-radius:999px;font-weight:700;font-family:"Manrope",sans-serif;padding:.8rem 1.5rem;transition:transform .3s,filter .3s,background .3s;border:0}
+main .btn:hover{transform:translateY(-2px)}
+main .btn.primary{background:linear-gradient(120deg,var(--gold-deep),var(--gold) 50%,var(--gold-soft) 72%,var(--gold));color:var(--navy-deep);box-shadow:0 12px 30px -12px color-mix(in oklab,var(--gold-deep) 60%,transparent)}
+main .btn.line{background:transparent;border:1px solid color-mix(in oklab,var(--navy) 25%,transparent);color:var(--navy)}
+main .btn.line:hover{border-color:var(--gold-deep);background:var(--gold-soft)}
+main .btn.ghost{color:var(--turquoise-deep);background:none}
+main .btn.tg{background:var(--telegram);color:var(--ivory)}
+main .btn.wa{background:var(--whatsapp);color:var(--ivory)}
+
+/* atlas (ikat) band instead of the star tile */
+.band{height:44px;background:url(/assets/lov/ikat.svg) repeat-x center/112px 56px;box-shadow:none}
+@media(min-width:768px){.band{height:56px}}
+
+/* page hero */
+.pagehero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy-deep)}
+.pagehero>img{filter:saturate(1.05)}
+.pagehero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,color-mix(in oklab,var(--navy-deep) 80%,transparent),color-mix(in oklab,var(--navy-deep) 35%,transparent) 60%,color-mix(in oklab,var(--navy-deep) 15%,transparent)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='%23d9b25a' stroke-width='1' opacity='.09'%3E%3Cpath d='M20 20H60V60H20Z M40 11.7 68.3 40 40 68.3 11.7 40Z M40 0V11.7 M40 68.3V80 M0 40H11.7 M68.3 40H80 M0 0 20 20 M80 0 60 20 M0 80 20 60 M80 80 60 60'/%3E%3C/svg%3E")}
+.pagehero-in{position:relative;z-index:1}
+.hero-card,.hero-card.slim{background:color-mix(in oklab,var(--card) 95%,transparent);border:1px solid color-mix(in oklab,var(--gold) 60%,transparent);border-radius:1.75rem;
+  box-shadow:0 24px 60px -24px color-mix(in oklab,var(--navy-deep) 55%,transparent);backdrop-filter:blur(16px);border-top-width:1px}
+.hero-card h1{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--navy);font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.02}
+.hero-card .crumbs{font-size:.78rem;font-weight:600;color:var(--muted-foreground)}
+.hero-card .crumbs a{color:var(--turquoise-deep)}
+.meta-line span,.card-place,.card-d{color:var(--muted-foreground)}
+.meta-line svg,.card-place svg,.card-d svg{color:var(--gold-deep)}
+
+/* prices */
+.price{color:var(--turquoise-deep);font-weight:700}
+.price.big{font-family:"Cormorant Garamond",serif;font-size:2.4rem;line-height:1.1;font-weight:700;
+  background:linear-gradient(100deg,var(--gold-deep),var(--gold) 45%,var(--gold-deep) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* cards */
+.cards{gap:1.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:1rem;overflow:hidden;
+  box-shadow:0 10px 30px -18px color-mix(in oklab,var(--navy) 45%,transparent);transition:transform .3s,box-shadow .3s,border-color .3s;padding:0 0 1.1rem}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in oklab,var(--gold) 70%,transparent);box-shadow:0 24px 60px -24px color-mix(in oklab,var(--navy-deep) 55%,transparent)}
+.card-img{position:relative;display:block;aspect-ratio:4/3;border-radius:0;border:0;padding:0;margin:0 0 1rem;overflow:hidden;background:var(--secondary)}
+.card-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in oklab,var(--navy-deep) 55%,transparent),transparent 55%)}
+.card-img img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .7s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-place{padding:0 1.25rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.card-t{display:block;padding:.35rem 1.25rem 0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.55rem;line-height:1.12;color:var(--navy)}
+.card:hover .card-t{color:var(--navy)}
+.card-row{margin:1rem 1.25rem 0;padding-top:.9rem;border-top:1px solid var(--border)}
+.card-p{color:var(--turquoise-deep);font-weight:700;font-size:.9rem}
+
+/* city tiles */
+.city{border-radius:1.25rem;overflow:hidden;border:1px solid color-mix(in oklab,var(--gold) 50%,transparent);box-shadow:0 10px 30px -18px color-mix(in oklab,var(--navy) 45%,transparent)}
+.city-img img{border-radius:0}
+.city-n{font-family:"Cormorant Garamond",serif;font-weight:600}
+
+/* filter chips */
+.chips{background:var(--muted);border-radius:999px;padding:.35rem;gap:.35rem;display:inline-flex;flex-wrap:wrap}
+.chip{border:0;border-radius:999px;background:transparent;color:var(--muted-foreground);font-weight:700;font-size:.85rem;padding:.6rem 1rem}
+.chip:hover{background:var(--accent);color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--ivory);box-shadow:0 10px 30px -18px color-mix(in oklab,var(--navy) 45%,transparent)}
+
+/* tinted sections */
+.tint{background:radial-gradient(120% 90% at 85% 0%,color-mix(in oklab,var(--turquoise-deep) 45%,transparent),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy-deep));color:var(--ivory)}
+.tint h2,.tint h3{color:var(--ivory)}
+.tint .lead,.tint .muted,.tint p{color:color-mix(in oklab,var(--ivory) 80%,transparent)}
+
+/* ways, stats, steps */
+.way{background:var(--card);border:1px solid color-mix(in oklab,var(--gold) 40%,transparent);border-radius:1.25rem;box-shadow:0 10px 30px -18px color-mix(in oklab,var(--navy) 45%,transparent)}
+.tint .way{background:color-mix(in oklab,var(--navy-deep) 40%,transparent);border-color:color-mix(in oklab,var(--gold) 40%,transparent)}
+.stat{border-radius:1.25rem;border:1px solid color-mix(in oklab,var(--gold) 40%,transparent);background:var(--card)}
+.stat-n{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold-deep)}
+.steps li::before,.stops li::before{background:var(--navy);color:var(--gold);border:1px solid var(--gold);font-family:"Cormorant Garamond",serif;font-weight:700}
+.stops li{border-color:color-mix(in oklab,var(--gold) 45%,transparent)}
+ul.yes li::before{background:var(--gold);transform:rotate(45deg);border-radius:1px;width:.5rem;height:.5rem;content:""}
+ul.no li::before{color:var(--muted-foreground)}
+
+/* detail page price box and form */
+.pricebox{background:var(--card);border:1px solid color-mix(in oklab,var(--gold) 60%,transparent);border-radius:1.5rem;
+  box-shadow:0 24px 60px -24px color-mix(in oklab,var(--navy-deep) 55%,transparent)}
+.pricebox .label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted-foreground)}
+.form-h{font-family:"Cormorant Garamond",serif;color:var(--navy)}
+.book label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted-foreground)}
+.book input,.book select,.book textarea{border-radius:.75rem;border:1px solid var(--input);background:var(--background);color:var(--navy);font-weight:600;font-family:"Manrope",sans-serif;text-transform:none;letter-spacing:0}
+.book input:focus,.book select:focus,.book textarea:focus{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 45%,transparent);border-color:var(--ring)}
+
+/* questions */
+.faq details{border-color:var(--border)}
+.faq summary{color:var(--navy);font-weight:600;font-family:"Manrope",sans-serif}
+.faq summary::after{content:"+";display:grid;place-items:center;width:2rem;height:2rem;border-radius:999px;border:1px solid color-mix(in oklab,var(--gold) 50%,transparent);background:var(--gold-soft);color:var(--navy);font-weight:400;transition:transform .3s}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+
+/* long text pages */
+.prose h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.reqs dt{color:var(--muted-foreground)}
+.cert{border-radius:1rem;border:1px solid color-mix(in oklab,var(--gold) 40%,transparent)}
+
+/* room for the mobile chat bar */
+@media(max-width:767px){body{padding-bottom:4.5rem}}
+
+/* fixes after review */
+.incl h2,.detail-main .incl h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.stops{border-color:color-mix(in oklab,var(--gold) 55%,transparent)!important}
+.stops li{border-left-color:color-mix(in oklab,var(--gold) 55%,transparent)}
+.faq summary::after{font-size:1.3rem;line-height:1;flex:none}
+.f-send .btn,.book .btn{font-size:.82rem;padding:.75rem 1rem;line-height:1.2}
+.tint .formbox,.formbox{background:var(--card);color:var(--foreground);border-radius:1.5rem;border:1px solid color-mix(in oklab,var(--gold) 60%,transparent)}
+.tint .formbox h2,.tint .formbox h3,.formbox h2,.formbox h3{color:var(--navy)}
+.tint .formbox p,.tint .formbox .muted{color:var(--muted-foreground)}
+.tint ul.yes li,.tint ul.no li{border-color:color-mix(in oklab,var(--ivory) 18%,transparent)}
