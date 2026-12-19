@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""Home additions (Dec 19, 2026): book button, trust block, guides, contacts with map and hours; form with Telegram + WhatsApp."""
+from content import T
+
+HOME3 = dict(
+    book_btn=T("Book now", "Забронировать", "Bron qilish"),
+    trust_eb=T("Who you travel with", "С кем вы путешествуете", "Kim bilan sayohat qilasiz"),
+    trust_h=T("A registered family company in Tashkent", "Зарегистрированная семейная компания в Ташкенте", "Toshkentda roʻyxatdan oʻtgan oilaviy kompaniya"),
+    lic_h=T("Transport licence", "Транспортная лицензия", "Transport litsenziyasi"),
+    lic_p=T("AT № 2011101: passenger transport by minibus and bus in the city, suburbs and between cities.",
+            "АТ № 2011101: перевозка пассажиров микроавтобусами и автобусами по городу, пригороду и между городами.",
+            "AT № 2011101: yoʻlovchilarni mikroavtobus va avtobusda shahar ichida, shahar atrofida va shaharlararo tashish."),
+    co_h=T("Registered company", "Зарегистрированная компания", "Roʻyxatdan oʻtgan kompaniya"),
+    co_p=T("OYBEK-YUSUFBEK TRANS LLC, taxpayer ID 305 045 730. The certificate and licence are open on the Contacts page.",
+           "ООО «OYBEK-YUSUFBEK TRANS», ИНН 305 045 730. Свидетельство и лицензия открыты на странице «Контакты».",
+           "\"OYBEK-YUSUFBEK TRANS\" MChJ, STIR 305 045 730. Guvohnoma va litsenziya «Aloqa» sahifasida ochiq."),
+    team_h=T("Our team", "Наша команда", "Jamoamiz"),
+    team_p=T("Oybek plans your programme and answers you in English, Russian and Uzbek. Farrukh handles transport and road safety.",
+             "Ойбек составляет программу и отвечает вам на английском, русском и узбекском. Фаррух отвечает за транспорт и безопасность в дороге.",
+             "Oybek dasturingizni tuzadi va sizga ingliz, rus va oʻzbek tilida javob beradi. Farrux aka transport va yoʻl xavfsizligi uchun javob beradi."),
+    trust_more=T("About us", "О нас", "Biz haqimizda"),
+    docs_link=T("Company details", "Реквизиты", "Rekvizitlar"),
+    guides_eb=T("Before you travel", "Перед поездкой", "Safardan oldin"),
+    guides_h=T("Guides from our team", "Статьи нашей команды", "Jamoamiz maqolalari"),
+    guides_all=T("All guides", "Все статьи", "Barcha maqolalar"),
+    contact_eb=T("Office", "Офис", "Ofis"),
+    contact_h=T("Come by or write to us", "Приходите или напишите нам", "Keling yoki bizga yozing"),
+    hours_l=T("Working hours", "Время работы", "Ish vaqti"),
+    hours=T("Monday–Saturday 10:00–19:00", "Понедельник–суббота 10:00–19:00", "Dushanba–shanba 10:00–19:00"),
+    sunday=T("Sunday closed; we answer messages", "Воскресенье — выходной, на сообщения отвечаем", "Yakshanba dam olish kuni, xabarlarga javob beramiz"),
+    addr_l=T("Address", "Адрес", "Manzil"),
+    phone_l=T("Phone", "Телефон", "Telefon"),
+    map_t=T("Map: Lashkarbegi 11, Tashkent", "Карта: Лашкарбеги, 11, Ташкент", "Xarita: Lashkarbegi, 11, Toshkent"),
+    # booking form: two send buttons
+    f_send_tg=T("Send on Telegram", "Отправить в Telegram", "Telegram orqali yuborish"),
+    f_send_wa=T("Send on WhatsApp", "Отправить в WhatsApp", "WhatsApp orqali yuborish"),
+    f_hint=T("Choose Telegram or WhatsApp: a chat with us opens with your request filled in. We reply with the price within 24 hours.",
+             "Выберите Telegram или WhatsApp: откроется чат с нами с готовой заявкой. Ответим с ценой за 24 часа.",
+             "Telegram yoki WhatsApp'ni tanlang: biz bilan chat tayyor ariza bilan ochiladi. 24 soat ichida narx bilan javob beramiz."),
+    f_done=T("We copied it for you. Send it to us in Telegram or WhatsApp; if the text is not there, paste it. We reply with the price within 24 hours.",
+             "Мы её скопировали. Отправьте её нам в Telegram или WhatsApp; если текста нет, просто вставьте его. Ответим с ценой за 24 часа.",
+             "Biz uni nusxalab qoʻydik. Telegram yoki WhatsApp'da bizga yuboring; matn chiqmasa, shunchaki joylashtiring. 24 soat ichida narx bilan javob beramiz."),
+)

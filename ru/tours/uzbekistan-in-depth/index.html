@@ -38,6 +38,7 @@
    <a href="/ru/tours/" class="on">Туры</a>
    <div class="dd"><a href="/ru/corporate/">Группам</a><div class="dd-menu"><a href="/ru/corporate/">Компаниям</a><a href="/ru/services/mice-events/">Конференции и деловые мероприятия</a><a href="/ru/services/school-and-student-trips/">Поездки для школьников и студентов</a><a href="/ru/services/ziyarat-tours/">Зиёрат-туры</a></div></div>
    <a href="/ru/about/">О нас</a>
+   <a href="/ru/guides/">Статьи</a>
    <a href="/ru/contacts/">Контакты</a>
   </nav>
   <div class="langs" aria-label="Language"><a href="/tours/uzbekistan-in-depth/" hreflang="en" lang="en">EN</a><a href="/ru/tours/uzbekistan-in-depth/" hreflang="ru" lang="ru" aria-current="true">RU</a><a href="/uz/tours/uzbekistan-in-depth/" hreflang="uz" lang="uz">UZ</a></div>
@@ -82,11 +83,11 @@
  <label>Язык гида<select name="lang"><option>English</option><option>Русский</option><option>Oʻzbekcha</option><option>Deutsch</option><option>Français</option><option>Español</option><option>Italiano</option><option>中文</option><option>日本語</option><option>한국어</option><option>Türkçe</option><option>العربية</option></select></label>
  <label>Что ещё важно (отель, пожелания)<textarea name="note" rows="2"></textarea></label>
  <p class="f-err" role="alert" hidden></p>
- <button class="btn tg" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg><span>Отправить заявку в Telegram</span></button>
- <p class="small muted">Откроется чат с @bof_uz в Telegram с готовой заявкой. Ответим с ценой за 24 часа.</p>
+ <div class="f-send"><button class="btn tg" type="submit" name="via" value="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg><span>Отправить в Telegram</span></button><button class="btn wa" type="submit" name="via" value="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span>Отправить в WhatsApp</span></button></div>
+ <p class="small muted">Выберите Telegram или WhatsApp: откроется чат с нами с готовой заявкой. Ответим с ценой за 24 часа.</p>
  <div class="f-done" hidden role="status">
   <p class="f-done-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg>Ваша заявка готова</p>
-  <p>Мы её скопировали. Отправьте её @bof_uz в Telegram; если текста нет, просто вставьте его. Ответим с ценой за 24 часа.</p>
+  <p>Мы её скопировали. Отправьте её нам в Telegram или WhatsApp; если текста нет, просто вставьте его. Ответим с ценой за 24 часа.</p>
   <pre class="f-text"></pre>
   <a class="btn tg f-open-tg" href="https://t.me/bof_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg><span>Открыть Telegram</span></a>
   <a class="btn wa f-open-wa" href="https://wa.me/998501060604" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span>Отправить в WhatsApp</span></a>
@@ -124,6 +125,8 @@
    <p><a class="foot-phone" href="tel:+998501060604">+998 50 106 06 04</a></p>
    <p><a href="https://t.me/bof_uz" rel="noopener">Telegram @bof_uz</a> · <a href="https://wa.me/998501060604?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%83." rel="noopener">WhatsApp</a></p>
    <p class="muted">Ташкент, ул. Лашкарбеги, 11, Makon, 2 этаж</p>
+   <p class="muted">Время работы: <span style="white-space:nowrap">Понедельник–суббота 10:00–19:00</span></p>
+   <p class="muted small foot-reqs">ООО «OYBEK-YUSUFBEK TRANS» · ИНН (СТИР)&nbsp;305&nbsp;045&nbsp;730 · Лицензия&nbsp;AT&nbsp;№&nbsp;2011101</p>
   </div>
   <nav aria-label="Экскурсии"><p class="foot-h">Экскурсии</p><a href="/ru/tashkent/">Ташкент</a><a href="/ru/samarkand/">Самарканд</a><a href="/ru/bukhara/">Бухара</a><a href="/ru/khiva/">Хива</a><a href="/ru/excursions/">Все экскурсии</a></nav>
   <nav aria-label="Туры"><p class="foot-h">Туры</p><a href="/ru/tours/bukhara-in-two-days/">Бухара за два дня</a><a href="/ru/tours/golden-triangle/">Золотой треугольник: Ташкент, Самарканд, Бухара</a><a href="/ru/tours/silk-road-classic/">Классика Шёлкового пути</a><a href="/ru/tours/silk-road-desert-nights/">Шёлковый путь и ночь в пустыне</a><a href="/ru/tours/uzbekistan-in-depth/">Узбекистан целиком</a><a href="/ru/tours/aral-sea-expedition/">Экспедиция к Аралу</a></nav>

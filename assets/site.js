@@ -29,7 +29,8 @@
       }
       try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
       try { if (typeof ym === 'function' && window.BOF_YM) ym(window.BOF_YM, 'reachGoal', 'request_sent'); } catch (e) {}
-      window.open('https://t.me/' + f.dataset.tg + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      const viaWa = ev.submitter && ev.submitter.value === 'wa' && f.dataset.wa;
+      window.open(viaWa ? 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(text) : 'https://t.me/' + f.dataset.tg + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   }
   // catalog filters

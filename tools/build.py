@@ -8,6 +8,7 @@ from content2 import *
 from content3 import *
 from content4 import *
 from content5 import *
+from content6 import *
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -166,6 +167,7 @@ def header(lang, key):
    <a href="{url('tours', lang)}"{on(in_tour)}>{e(UI2['nav_tours'][lang])}</a>
    <div class="dd"><a href="{url('corporate', lang)}"{on(in_grp)}>{e(GROUPS_NAV[lang])}</a><div class="dd-menu">{grp_links}</div></div>
    <a href="{url('about', lang)}"{cur('about')}>{e(UI['nav_about'][lang])}</a>
+   <a href="{url('guides', lang)}"{cur('guides')}>{e(GUIDES_PAGE['name'][lang])}</a>
    <a href="{url('contacts', lang)}"{cur('contacts')}>{e(UI['nav_contacts'][lang])}</a>
   </nav>
   <div class="langs" aria-label="Language">{langs}</div>
@@ -197,6 +199,8 @@ def footer(lang, credits=()):
    <p><a class="foot-phone" href="tel:{PHONE_RAW}">{PHONE}</a></p>
    <p><a href="https://t.me/{TG}" rel="noopener">Telegram @{TG}</a>{f' · <a href="{wa(UI["wa_general"][lang])}" rel="noopener">WhatsApp</a>' if WA_ON else ''}</p>
    <p class="muted">{e(UI['address'][lang])}</p>
+   <p class="muted">{e(HOME3['hours_l'][lang])}: <span style="white-space:nowrap">{e(HOME3['hours'][lang])}</span></p>
+   <p class="muted small foot-reqs">{e(UI['partner'][lang].split(',')[0])} · {e(COMPANY['stir_l'][lang])}&nbsp;{COMPANY['stir'].replace(' ', '&nbsp;')} · {e(COMPANY['lic_l'][lang])}&nbsp;{e(COMPANY['lic']).replace(' ', '&nbsp;')}</p>
   </div>
   <nav aria-label="{e(UI2['nav_excursions'][lang])}"><p class="foot-h">{e(UI2['nav_excursions'][lang])}</p>{col([(city_name(c, lang), url('city:' + c, lang)) for c in CITY_ORDER] + [(UI2['nav_all'][lang], url('excursions', lang))])}</nav>
   <nav aria-label="{e(UI2['nav_tours'][lang])}"><p class="foot-h">{e(UI2['nav_tours'][lang])}</p>{col([(it['name'][lang], url('item:' + it['id'], lang)) for it in TOUR_ITEMS])}</nav>
@@ -264,11 +268,11 @@ def booking_form(lang, it=None):
  <label>{e(UI2['f_lang'][lang])}<select name="lang"><option>English</option><option>Русский</option><option>Oʻzbekcha</option><option>Deutsch</option><option>Français</option><option>Español</option><option>Italiano</option><option>中文</option><option>日本語</option><option>한국어</option><option>Türkçe</option><option>العربية</option></select></label>
  <label>{e(UI2['f_note'][lang])}<textarea name="note" rows="2"></textarea></label>
  <p class="f-err" role="alert" hidden></p>
- <button class="btn tg" type="submit">{icon('tg')}<span>{e(UI2['f_send'][lang])}</span></button>
- <p class="small muted">{e(UI2['f_hint'][lang])}</p>
+ <div class="f-send"><button class="btn tg" type="submit" name="via" value="tg">{icon('tg')}<span>{e(HOME3['f_send_tg'][lang])}</span></button>{f'<button class="btn wa" type="submit" name="via" value="wa">{icon("wa")}<span>{e(HOME3["f_send_wa"][lang])}</span></button>' if WA_ON else ''}</div>
+ <p class="small muted">{e(HOME3['f_hint'][lang] if WA_ON else UI2['f_hint'][lang])}</p>
  <div class="f-done" hidden role="status">
   <p class="f-done-h">{icon('tg')}{e(UI2['f_done_h'][lang])}</p>
-  <p>{e(UI2['f_done'][lang])}</p>
+  <p>{e(HOME3['f_done'][lang] if WA_ON else UI2['f_done'][lang])}</p>
   <pre class="f-text"></pre>
   <a class="btn tg f-open-tg" href="https://t.me/{TG}" rel="noopener">{icon('tg')}<span>{e(UI2['f_open_tg'][lang])}</span></a>
   {f'<a class="btn wa f-open-wa" href="https://wa.me/{WA}" rel="noopener">{icon("wa")}<span>{e(UI2["f_open_wa"][lang])}</span></a>' if WA_ON else ''}
@@ -290,6 +294,45 @@ def hero_block(img, crumbs_html, h1, lead=None, extra="", alt="", cls=""):
  <img src="/assets/img/{img}" alt="{e(alt)}" width="2000" height="1000" fetchpriority="high">
  <div class="wrap pagehero-in"><div class="hero-card slim">{crumbs_html}<h1>{e(h1)}</h1>{f'<p class="lead">{e(lead)}</p>' if lead else ''}{extra}</div></div>
 </section>"""
+
+def home_trust(lang):
+    H = HOME3
+    return f"""<section class="hsec" id="ishonch"><div class="wrap">
+ <p class="eb">{e(H['trust_eb'][lang])}</p><h2>{e(H['trust_h'][lang])}</h2>
+ <div class="htrust">
+  <div class="htr"><h3>{e(H['lic_h'][lang])}</h3><p>{e(H['lic_p'][lang])}</p></div>
+  <div class="htr"><h3>{e(H['co_h'][lang])}</h3><p>{e(H['co_p'][lang])}</p></div>
+  <div class="htr"><h3>{e(H['team_h'][lang])}</h3><p>{e(H['team_p'][lang])}</p></div>
+ </div>
+ <p class="htrust-more"><a class="btn line" href="{url('about', lang)}">{e(H['trust_more'][lang])}</a> <a class="btn ghost" href="{url('contacts', lang)}">{e(H['docs_link'][lang])}</a></p>
+</div></section>"""
+
+def home_guides(lang):
+    H = HOME3
+    cards = "".join(f'<a class="gcard" href="{url("guide:" + g["slug"], lang)}"><span class="gcard-img"><img src="/assets/img/{g["img"]}" alt="" loading="lazy" width="480" height="300"></span><span class="gcard-tx"><b>{e(g["h1"][lang])}</b><small>{e(g["card"][lang])}</small><span class="gcard-go">{e(GUIDES_PAGE["read"][lang])}</span></span></a>' for g in GUIDES[:3])
+    return f"""<section class="hsec hsec-w" id="maqolalar"><div class="wrap">
+ <p class="eb">{e(H['guides_eb'][lang])}</p><h2>{e(H['guides_h'][lang])}</h2>
+ <div class="gcards">{cards}</div>
+ <p class="htrust-more"><a class="btn line" href="{url('guides', lang)}">{e(H['guides_all'][lang])}</a></p>
+</div></section>"""
+
+MAP_SRC = "https://www.openstreetmap.org/export/embed.html?bbox=69.2880%2C41.3175%2C69.3005%2C41.3240&layer=mapnik&marker=41.320786%2C69.294219"
+
+def home_contacts(lang):
+    H = HOME3
+    q = urllib.parse.quote("Lashkarbegi 11, Tashkent")
+    return f"""<section class="hsec" id="aloqa"><div class="wrap hcon">
+ <div class="hcon-tx">
+  <p class="eb">{e(H['contact_eb'][lang])}</p><h2>{e(H['contact_h'][lang])}</h2>
+  <dl class="hcon-dl">
+   <dt>{e(H['addr_l'][lang])}</dt><dd>{e(UI['address'][lang])}</dd>
+   <dt>{e(H['hours_l'][lang])}</dt><dd>{e(H['hours'][lang])}<br><span class="muted small">{e(H['sunday'][lang])}</span></dd>
+   <dt>{e(H['phone_l'][lang])}</dt><dd><a href="tel:{PHONE_RAW}">{PHONE}</a></dd>
+  </dl>
+  <p class="hcon-btns"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query={q}" rel="noopener">Google Maps</a> <a class="btn line" href="https://yandex.uz/maps/?text={q}" rel="noopener">Yandex</a></p>
+ </div>
+ <div class="hcon-map"><iframe src="{MAP_SRC}" title="{e(H['map_t'][lang])}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+</div></section>"""
 
 # ------------------------------------------------------------------ home
 def page_home(lang):
@@ -345,10 +388,10 @@ def page_home(lang):
    <p class="eb">{e(H['eyebrow'][lang])}</p>
    <h1>{e(H['q_pre'][lang])}<span class="vh-city">{e(c0)}</span>{e(H['q_suf'][lang])}</h1>
    <p class="lead">{e(H['sub'][lang])}</p>
-   <div class="actions"><a class="btn primary big" href="#ekskursiyalar">{e(H['btn_exc'][lang])}</a><a class="btn line big" href="#turlar">{e(H['btn_tours'][lang])}</a></div>
+   <div class="actions"><a class="btn primary big" href="#bron">{e(HOME3['book_btn'][lang])}</a><a class="btn line big" href="#ekskursiyalar">{e(H['btn_exc'][lang])}</a><a class="btn line big" href="#turlar">{e(H['btn_tours'][lang])}</a></div>
    <ul class="vh-chips">{chips}</ul>
   </div>
-  <form class="pw" novalidate>
+  <form class="pw" id="bron" novalidate>
    <h2>{e(H['w_h'][lang])}</h2>
    <p class="pw-sub">{e(H['w_sub'][lang])}</p>
    <label class="pw-f"><span>{e(H['w_exc'][lang])}</span><select name="x">{opts}</select></label>
@@ -376,8 +419,11 @@ def page_home(lang):
  <div class="tarw"><button type="button" data-d="-1" aria-label="{e(H['prev'][lang])}">←</button><button type="button" data-d="1" aria-label="{e(H['next'][lang])}">→</button></div></div>
  <div class="ttrack">{tours}</div>
 </div></section>
+{home_trust(lang)}
+{home_guides(lang)}
 {band()}
 {faq}
+{home_contacts(lang)}
 <section class="wrap hcta"><div class="hcta-in">
  <div><p class="eb">{e(H['cta_eb'][lang])}</p><h2>{e(H['cta_h'][lang])}</h2><p class="lead">{e(H['cta_lead'][lang])}</p>
  <div class="actions">{chat_btns(UI['wa_general'][lang], 'Telegram', 'big')}<a class="btn line big" href="tel:{PHONE_RAW}">{icon('phone')}<span>{PHONE}</span></a></div>
@@ -593,7 +639,7 @@ def page_contacts(lang):
   <p class="label">{e(UI['call'][lang])}</p><p class="price big"><a href="tel:{PHONE_RAW}">{PHONE}</a></p>
   <p class="label">Telegram</p><p class="price big"><a href="https://t.me/{TG}" rel="noopener">@{TG}</a></p>
   <p>{chat_btns(UI['wa_general'][lang], UI['book'][lang])}</p>
-  <p class="label">{e(CONTACTS['office_h'][lang])}</p><p>{e(UI['address'][lang])}</p><p class="muted">{e(CONTACTS['near'][lang])}</p>
+  <p class="label">{e(CONTACTS['office_h'][lang])}</p><p>{e(UI['address'][lang])}</p><p class="label">{e(HOME3['hours_l'][lang])}</p><p>{e(HOME3['hours'][lang])}</p><p class="muted">{e(CONTACTS['near'][lang])}</p>
   <p><a class="btn line" href="https://www.google.com/maps/search/?api=1&query={q}" rel="noopener">Google Maps</a> <a class="btn line" href="https://yandex.uz/maps/?text={q}" rel="noopener">Yandex</a></p>
  </div>
  <div class="formbox"><h3>{e(UI2['form_h_any'][lang])}</h3>{booking_form(lang)}</div>
