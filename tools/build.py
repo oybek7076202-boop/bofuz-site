@@ -109,7 +109,7 @@ def head(lang, key, title, meta, image="hero-samarkand-tiles.jpg", extra_ld=(), 
     org = {
         "@context": "https://schema.org", "@type": "TravelAgency", "@id": SITE + "/#bof",
         "name": "Best of Uzbekistan", "legalName": "OYBEK-YUSUFBEK TRANS LLC", "taxID": "305045730", "alternateName": ["BOFUZ", "BOF", "bofuz.uz"],
-        "url": SITE + "/", "telephone": PHONE_RAW, "sameAs": ["https://t.me/" + TG], "hasMap": "https://www.google.com/maps?cid=17826133567465144116", "image": SITE + "/assets/img/hero-samarkand-tiles.jpg",
+        "url": SITE + "/", "telephone": PHONE_RAW, "sameAs": ["https://t.me/" + TG, "https://www.instagram.com/bof.uz", "https://www.facebook.com/profile.php?id=61597899990864", "https://www.google.com/maps?cid=17826133567465144116", "https://yandex.uz/maps/org/best_of_uzbekistan/101243089483/", "https://2gis.uz/tashkent/firm/70000001120711634"], "hasMap": "https://www.google.com/maps?cid=17826133567465144116", "image": SITE + "/assets/img/hero-samarkand-tiles.jpg",
         "logo": SITE + "/assets/brand/bof-favicon-512.png", "description": UI["footer_note"]["en"],
         "address": {"@type": "PostalAddress", "streetAddress": "Lashkarbegi street 11, Makon, 2nd floor",
                     "addressLocality": "Tashkent", "addressCountry": "UZ"},
@@ -329,7 +329,7 @@ def home_contacts(lang):
    <dt>{e(H['hours_l'][lang])}</dt><dd>{e(H['hours'][lang])}<br><span class="muted small">{e(H['sunday'][lang])}</span></dd>
    <dt>{e(H['phone_l'][lang])}</dt><dd><a href="tel:{PHONE_RAW}">{PHONE}</a></dd>
   </dl>
-  <p class="hcon-btns"><a class="btn line" href="https://www.google.com/maps?cid=17826133567465144116" rel="noopener">Google Maps</a> <a class="btn line" href="https://yandex.uz/maps/?text={q}" rel="noopener">Yandex</a></p>
+  <p class="hcon-btns"><a class="btn line" href="https://www.google.com/maps?cid=17826133567465144116" rel="noopener">Google Maps</a> <a class="btn line" href="https://yandex.uz/maps/org/best_of_uzbekistan/101243089483/" rel="noopener">Yandex</a> <a class="btn line" href="https://2gis.uz/tashkent/firm/70000001120711634" rel="noopener">2GIS</a></p>
  </div>
  <div class="hcon-map"><iframe src="{MAP_SRC}" title="{e(H['map_t'][lang])}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
 </div></section>"""
@@ -640,7 +640,7 @@ def page_contacts(lang):
   <p class="label">Telegram</p><p class="price big"><a href="https://t.me/{TG}" rel="noopener">@{TG}</a></p>
   <p>{chat_btns(UI['wa_general'][lang], UI['book'][lang])}</p>
   <p class="label">{e(CONTACTS['office_h'][lang])}</p><p>{e(UI['address'][lang])}</p><p class="label">{e(HOME3['hours_l'][lang])}</p><p>{e(HOME3['hours'][lang])}</p><p class="muted">{e(CONTACTS['near'][lang])}</p>
-  <p><a class="btn line" href="https://www.google.com/maps?cid=17826133567465144116" rel="noopener">Google Maps</a> <a class="btn line" href="https://yandex.uz/maps/?text={q}" rel="noopener">Yandex</a></p>
+  <p><a class="btn line" href="https://www.google.com/maps?cid=17826133567465144116" rel="noopener">Google Maps</a> <a class="btn line" href="https://yandex.uz/maps/org/best_of_uzbekistan/101243089483/" rel="noopener">Yandex</a> <a class="btn line" href="https://2gis.uz/tashkent/firm/70000001120711634" rel="noopener">2GIS</a></p>
  </div>
  <div class="formbox"><h3>{e(UI2['form_h_any'][lang])}</h3>{booking_form(lang)}</div>
 </section>
