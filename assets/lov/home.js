@@ -1,3 +1,15 @@
+/* Google rating strip above the header, all pages */
+(() => {
+  const head = document.querySelector('header');
+  if (!head || document.querySelector('.g-rate')) return;
+  const n = 5, l = document.documentElement.lang.slice(0, 2);
+  const a = document.createElement('a');
+  a.className = 'g-rate'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://www.google.com/maps?cid=17826133567465144116';
+  a.textContent = '\u2605 5.0 \u00b7 ' + ({ ru: 'Отзывы в Google: ' + n, uz: 'Google sharhlari: ' + n }[l] || n + ' Google reviews');
+  a.style.cssText = 'display:block;background:#0a1f5c;color:#f7f0e1;text-align:center;font:600 13px/1.4 Manrope,Inter,sans-serif;padding:7px 12px;text-decoration:none';
+  head.before(a);
+})();
 /* bofuz.uz home page (Lovable design): slideshow, price form, filters, tours, mobile menu */
 {
   const D = window.BOF_LOV || {};
